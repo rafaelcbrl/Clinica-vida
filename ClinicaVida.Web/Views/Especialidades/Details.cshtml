@@ -1,16 +1,25 @@
+@model Especialidade
+
 @{
-    ViewData["Title"] = "Detalhes da especialidade";
+    ViewData["Title"] = $"Especialidade: {Model.Nome}";
 }
 
-<h1>@ViewData["Nome"]</h1>
+<section>
+    <h1>@Model.Nome</h1>
 
-<p>Especialidade número @ViewData["Id"] da Clínica Vida+.</p>
+    <p>@Model.Descricao</p>
 
-<p>
-    Atendimento com hora marcada, de segunda a sexta,
-    das 07h às 19h.
-</p>
+    <p>
+        <a asp-controller="Medicos"
+           asp-action="Index"
+           asp-route-especialidadeId="@Model.Id">
+            Ver médicos desta especialidade
+        </a>
+    </p>
 
-<p>
-    <a href="/Especialidades">Voltar para a lista</a>
-</p>
+    <p>
+        <a asp-controller="Especialidades" asp-action="Index">
+            Voltar para as especialidades
+        </a>
+    </p>
+</section>

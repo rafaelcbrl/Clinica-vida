@@ -1,0 +1,28 @@
+@model Medico
+
+@{
+    ViewData["Title"] = $"Detalhes de {Model.Nome}";
+}
+
+<section>
+    <h1>@Model.Nome</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">CRM</dt>
+        <dd class="col-sm-9">@Model.CRM</dd>
+
+        <dt class="col-sm-3">Especialidade</dt>
+        <dd class="col-sm-9">@Model.Especialidade.Nome</dd>
+
+        <dt class="col-sm-3">Descrição</dt>
+        <dd class="col-sm-9">@Model.Especialidade.Descricao</dd>
+    </dl>
+
+    <p>
+        <a asp-controller="Medicos"
+           asp-action="Index"
+           asp-route-especialidadeId="@Model.EspecialidadeId">
+            Voltar para os médicos desta especialidade
+        </a>
+    </p>
+</section>
